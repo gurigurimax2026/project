@@ -1,0 +1,32 @@
+{
+  "name": "claude-memory",
+  "version": "0.1.0",
+  "description": "Claude Codeに長期記憶を持たせるためのナレッジ管理ツール",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "memory": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/cli.js"
+  },
+  "keywords": [
+    "claude",
+    "ai",
+    "memory",
+    "knowledge-base"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "commander": "^12.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
