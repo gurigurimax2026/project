@@ -1,22 +1,26 @@
 {
   "name": "claude-memory",
-  "version": "0.1.0",
-  "description": "Claude Codeに長期記憶を持たせるためのナレッジ管理ツール",
+  "version": "0.2.0",
+  "description": "Claude Codeに長期記憶を持たせるためのナレッジ管理ツール（MCP対応）",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "memory": "./dist/cli.js"
+    "memory": "./dist/cli.js",
+    "memory-mcp": "./dist/mcp-server.js"
   },
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "start": "node dist/cli.js"
+    "start": "node dist/cli.js",
+    "mcp": "node dist/mcp-server.js"
   },
   "keywords": [
     "claude",
     "ai",
     "memory",
-    "knowledge-base"
+    "knowledge-base",
+    "mcp",
+    "model-context-protocol"
   ],
   "license": "MIT",
   "devDependencies": {
@@ -24,7 +28,9 @@
     "typescript": "^5.3.0"
   },
   "dependencies": {
-    "commander": "^12.0.0"
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "commander": "^12.0.0",
+    "zod": "^3.22.0"
   },
   "engines": {
     "node": ">=18.0.0"
