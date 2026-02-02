@@ -10,8 +10,8 @@ const program = new Command();
 
 program
   .name('memory')
-  .description('Claude Codeに長期記憶を持たせるためのナレッジ管理ツール')
-  .version('0.1.0');
+  .description('Claude Codeに長期記憶を持たせるためのナレッジ管理ツール（life-repository対応）')
+  .version('0.3.0');
 
 // 初期化
 program
@@ -29,18 +29,18 @@ program
     writeClaudeMd(initStore(projectName));
     console.log(`✓ メモリを初期化しました: ${projectName}`);
     console.log('  .memory/knowledge.json が作成されました');
-    console.log('  CLAUDE.md が生成されました');
+    console.log('  各フォルダにファイルが生成されました');
   });
 
 // 追加
 program
   .command('add')
   .description('ナレッジを追加')
-  .argument('<type>', 'タイプ (idea | decision | note | conversation | reference)')
+  .argument('<type>', 'タイプ (idea | knowledge | log | skill | context-candidate)')
   .argument('<content>', '内容')
   .option('-t, --tags <tags>', 'タグ（カンマ区切り）')
   .action((type: string, content: string, options: { tags?: string }) => {
-    const validTypes: KnowledgeType[] = ['idea', 'decision', 'note', 'conversation', 'reference'];
+    const validTypes: KnowledgeType[] = ['idea', 'knowledge', 'log', 'skill', 'context-candidate'];
     if (!validTypes.includes(type as KnowledgeType)) {
       console.error(`エラー: 無効なタイプです。有効なタイプ: ${validTypes.join(', ')}`);
       process.exit(1);
@@ -91,10 +91,10 @@ program
 
     const typeLabels: Record<KnowledgeType, string> = {
       idea: '💡 アイデア',
-      decision: '✅ 決定事項',
-      note: '📝 メモ',
-      conversation: '💬 会話',
-      reference: '📚 参考'
+      knowledge: '📚 外部知識',
+      log: '📝 ログ',
+      skill: '⚙️ スキル',
+      'context-candidate': '🎯 軸候補'
     };
 
     for (const entry of entries) {
@@ -199,7 +199,7 @@ program
 // CLAUDE.md を再生成
 program
   .command('sync')
-  .description('CLAUDE.md を再生成')
+  .description('各フォルダのファイルを再生成')
   .action(() => {
     const store = loadStore();
     if (!store) {
@@ -208,7 +208,7 @@ program
     }
 
     writeClaudeMd(store);
-    console.log('✓ CLAUDE.md を更新しました');
+    console.log('✓ ファイルを更新しました');
   });
 
 // エクスポート（Claude.ai用）
@@ -242,10 +242,10 @@ program
 
     const counts: Record<string, number> = {
       idea: 0,
-      decision: 0,
-      note: 0,
-      conversation: 0,
-      reference: 0
+      knowledge: 0,
+      log: 0,
+      skill: 0,
+      'context-candidate': 0
     };
 
     for (const entry of store.entries) {
@@ -254,10 +254,10 @@ program
 
     console.log(`\n${store.projectName} の統計\n`);
     console.log(`  💡 アイデア:    ${counts.idea}`);
-    console.log(`  ✅ 決定事項:    ${counts.decision}`);
-    console.log(`  📝 メモ:        ${counts.note}`);
-    console.log(`  💬 会話:        ${counts.conversation}`);
-    console.log(`  📚 参考:        ${counts.reference}`);
+    console.log(`  📚 外部知識:    ${counts.knowledge}`);
+    console.log(`  📝 ログ:        ${counts.log}`);
+    console.log(`  ⚙️ スキル:      ${counts.skill}`);
+    console.log(`  🎯 軸候補:      ${counts['context-candidate']}`);
     console.log(`  ─────────────────`);
     console.log(`  合計:           ${store.entries.length}`);
   });

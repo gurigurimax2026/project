@@ -1,4 +1,4 @@
-export type KnowledgeType = 'idea' | 'decision' | 'note' | 'conversation' | 'reference';
+export type KnowledgeType = 'idea' | 'knowledge' | 'log' | 'skill' | 'context-candidate';
 
 export interface KnowledgeEntry {
   id: string;
